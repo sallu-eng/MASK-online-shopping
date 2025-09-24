@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy TV</title>
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f6fb;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container {
+            width: 340px;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 24px 24px 24px;
+            border-radius: 16px;
+            background-color: #d7e7f6;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        .header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin: 0;
+            color: #1a237e;
+            letter-spacing: 1px;
+        }
+        .product-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            margin-bottom: 18px;
+            background: #fff;
+        }
+        .details {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+        .details h2 {
+            font-size: 1.2rem;
+            margin: 6px 0;
+            color: #222;
+            font-weight: 500;
+        }
+        .details p {
+            margin: 4px 0 0 0;
+            color: #444;
+            font-size: 1rem;
+        }
+        .quantity-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .quantity-row label {
+            font-size: 1rem;
+            color: #222;
+        }
+        .quantity-row input[type="number"] {
+            width: 60px;
+            padding: 4px 8px;
+            font-size: 1rem;
+            border-radius: 4px;
+            border: 1px solid #b0bec5;
+            outline: none;
+        }
+        .button-row {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+            justify-content: center;
+            width: 100%;
+        }
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 24px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 2px 6px rgba(25, 118, 210, 0.08);
+        }
+        button:hover {
+            background-color: #0d47a1;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+        /* Popup styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.25);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .popup-content {
+            background: #fff;
+            padding: 32px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+            text-align: center;
+        }
+        .popup-content h3 {
+            margin: 0 0 12px 0;
+            color: #1976d2;
+        }
+        .close-btn {
+            margin-top: 18px;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .close-btn:hover {
+            background: #0d47a1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Smart TV</h1>
+        </div>
+        <img class="product-img" src="./electronics3.webp" alt="Smart TV">
+        <div class="details">
+            <h2>Price: $599</h2>
+            <p>Description: 4K Ultra HD Smart TV with vibrant colors, built-in streaming apps, voice control, and immersive sound for the ultimate home entertainment experience.</p>
+        </div>
+        <div class="quantity-row">
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" min="1" value="1">
+        </div>
+        <div class="button-row">
+            <button onclick="addToCart()">Add to Cart</button>
+            <button onclick="buyNow()">Buy Now</button>
+        </div>
+    </div>
+    <!-- Popup -->
+    <div class="popup" id="popup">
+        <div class="popup-content" id="popup-content">
+            <h3 id="popup-title"></h3>
+            <p id="popup-message"></p>
+            <button class="close-btn" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+    <script>
+        function addToCart() {
+            const qty = document.getElementById('quantity').value;
+            showPopup('Added to Cart', `You have added ${qty} TV(s) to your cart.`);
+        }
+        function buyNow() {
+            const qty = document.getElementById('quantity').value;
+            showPopup('Order Placed', `Thank you for purchasing ${qty} TV(s)!`);
+        }
+        function showPopup(title, message) {
+            document.getElementById('popup-title').textContent = title;
+            document.getElementById('popup-message').textContent = message;
+            document.getElementById('popup').style.display = 'flex';
+        }
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
